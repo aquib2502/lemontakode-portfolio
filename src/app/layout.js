@@ -1,45 +1,50 @@
 import "./globals.css";
-import Script from "next/script";
-import LenisProvider from "@/components/LenisProvider";
+import { Geist, Geist_Mono } from "next/font/google";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
+import { SITE } from "@/content/site";
+
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
 
 export const metadata = {
-  title: "LemontaKode — Digital Product Studio & Software Engineering",
-  description: "We design and engineer digital products people actually enjoy using. Custom mobile apps, web platforms, and enterprise software.",
-  keywords: ["software studio", "digital products", "product engineering", "LemontaKode", "Next.js", "Flutter", "custom software"],
-  authors: [{ name: "LemontaKode" }],
-  icons: {
-    icon: "/icon.png",
-    shortcut: "/favicon.ico",
-    apple: "/apple-icon.png",
+  metadataBase: new URL(SITE.url),
+  title: { default: `${SITE.name} — Custom software that makes work simpler`, template: `%s · ${SITE.name}` },
+  description: SITE.description,
+  applicationName: SITE.name,
+  openGraph: {
+    type: "website",
+    siteName: SITE.name,
+    title: `${SITE.name} — Make work simpler. Make life easier.`,
+    description: SITE.description,
+    url: SITE.url,
+    images: [{ url: "/logo-light-bg.png", alt: "LemontaKode Tech logo" }],
   },
+  twitter: { card: "summary", title: SITE.name, description: SITE.description },
+  icons: { icon: "/icon.png", shortcut: "/favicon.ico", apple: "/apple-icon.png" },
 };
 
-export const viewport = {
-  width: "device-width",
-  initialScale: 1,
+export const viewport = { width: "device-width", initialScale: 1, themeColor: "#faf8f3" };
+
+const orgJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: SITE.name,
+  url: SITE.url,
+  logo: `${SITE.url}/logo-light-bg.png`,
+  description: SITE.description,
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="h-full dark">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
-        <Script
-          src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
-          strategy="beforeInteractive"
-        />
-      </head>
-      <body className="min-h-full flex flex-col bg-[#0a0b0e] text-[#F4F2ED] antialiased selection:bg-[#ffd400] selection:text-[#0a0b0e]">
-        <LenisProvider>
-          {children}
-        </LenisProvider>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body>
+        <a href="#main" className="skip-link">Skip to main content</a>
+        <SiteHeader />
+        <main id="main" tabIndex={-1} className="outline-none">{children}</main>
+        <SiteFooter />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
       </body>
     </html>
   );
 }
-
