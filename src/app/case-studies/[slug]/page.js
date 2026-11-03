@@ -34,7 +34,7 @@ export default async function CaseStudyPage({ params }) {
         <header className="pt-[calc(4.5rem+3rem)] pb-12 md:pt-[calc(4.5rem+5rem)] md:pb-16">
           <div className="container-page">
             <Reveal y={6} className="eyebrow mb-6">
-              <Link href="/case-studies" className="link-u">Case studies</Link> / {project.category} · {project.kind}
+              <Link href="/our-work" className="link-u">Our work</Link> / {project.category} · {project.kind}
             </Reveal>
             <LineReveal lines={[project.name]} className="display-xl max-w-5xl" />
             <Reveal delay={0.4} className="lead mt-8 !max-w-2xl"><p>{project.summary}</p></Reveal>
@@ -81,7 +81,7 @@ export default async function CaseStudyPage({ params }) {
             <Reveal className="flex flex-wrap gap-3">
               <CtaLink href="/contact" location="case-study">Build something similar</CtaLink>
               {project.liveUrl && (
-                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">Visit live site ↗</a>
+                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">Visit Website ↗</a>
               )}
             </Reveal>
           </div>

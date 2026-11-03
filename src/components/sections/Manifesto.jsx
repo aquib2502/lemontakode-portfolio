@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 
 const LINES = [
   ["Technology should", false],
@@ -26,8 +26,8 @@ function pathFor(i, order) {
   return d;
 }
 
-function TransformLine({ i, progress, reduce }) {
-  const d = useTransform(progress, (p) => pathFor(i, reduce ? 1 : p));
+function TransformLine({ i, order }) {
+  const d = useTransform(order, (p) => pathFor(i, p));
   return (
     <motion.path
       d={d}
@@ -41,12 +41,23 @@ function TransformLine({ i, progress, reduce }) {
   );
 }
 
-/** Oversized manifesto + a scroll-driven transformation of tangled lines into an ordered system. */
+/** Oversized manifesto + tangled lines that straighten into an ordered system on their own once the visual is in view. */
 export default function Manifesto() {
   const root = useRef(null);
   const visual = useRef(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: visual, offset: ["start 85%", "center 45%"] });
+  const inView = useInView(visual, { once: true, amount: 0.3 });
+  const order = useMotionValue(0);
+  // Auto-plays once when the visual opens: tangled (0) -> straight & organised (1). No scrolling needed.
+  useEffect(() => {
+    if (reduce) {
+      order.set(1);
+      return;
+    }
+    if (!inView) return;
+    const controls = animate(order, 1, { duration: 3.2, delay: 0.4, ease: [0.65, 0, 0.35, 1] });
+    return () => controls.stop();
+  }, [inView, reduce, order]);
 
   // GSAP: scrubbed word-by-word emphasis on the headline (the one involved scroll sequence in this section)
   useEffect(() => {
@@ -105,7 +116,7 @@ export default function Manifesto() {
             <p className="font-medium text-lemon">That&apos;s where we come in.</p>
           </div>
 
-          <figure className="lg:col-span-7" aria-label="Illustration: tangled lines straightening into an organised set of lines as you scroll.">
+          <figure className="lg:col-span-7" aria-label="Illustration: tangled lines straightening into an organised set of lines.">
             <div className="rounded-[8px] border border-white/10 bg-white/[0.03] p-5 sm:p-8">
               <div className="mb-4 flex justify-between font-mono text-[0.66rem] uppercase tracking-[0.08em] text-white/50">
                 <span>Manual &amp; scattered</span>
@@ -113,7 +124,7 @@ export default function Manifesto() {
               </div>
               <svg viewBox={`0 0 ${W} ${H}`} className="w-full overflow-visible" role="presentation">
                 {Array.from({ length: N }, (_, i) => (
-                  <TransformLine key={i} i={i} progress={scrollYProgress} reduce={reduce} />
+                  <TransformLine key={i} i={i} order={order} />
                 ))}
               </svg>
             </div>

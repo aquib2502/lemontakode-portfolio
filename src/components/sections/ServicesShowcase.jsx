@@ -15,15 +15,21 @@ function Panel({ service, index }) {
         <span className="absolute left-5 top-4 font-mono text-[0.7rem] tracking-wider opacity-70">{String(index + 1).padStart(2, "0")} / 08</span>
         <Diagram fg={fg} hl={hl} />
       </div>
-      <div className={`grid gap-5 border-t p-6 sm:grid-cols-2 ${light ? "border-navy/15" : "border-white/15"}`}>
-        <div>
-          <p className="font-mono text-[0.66rem] uppercase tracking-[0.08em] opacity-65">In plain terms</p>
-          <p className="mt-2 text-[1rem] leading-snug">{service.plain}</p>
-        </div>
-        <div>
-          <p className="font-mono text-[0.66rem] uppercase tracking-[0.08em] opacity-65">What&apos;s under the hood</p>
-          <p className="mt-2 text-[0.92rem] leading-snug opacity-90">{service.tech}</p>
-        </div>
+      <div className={`border-t p-6 ${light ? "border-navy/15" : "border-white/15"}`}>
+        <p className="text-[1.05rem] font-medium leading-snug">{service.plain}</p>
+        <ul className="mt-5 space-y-2 text-[0.92rem] leading-snug">
+          {service.examples.map((e) => (
+            <li key={e} className="flex gap-3">
+              <span aria-hidden className="mt-[0.6em] h-[2px] w-3 shrink-0" style={{ background: hl === "#ffffff" ? fg : hl }} />
+              <span className="opacity-90">{e}</span>
+            </li>
+          ))}
+        </ul>
+        <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technical scope">
+          {service.tech.map((t) => (
+            <li key={t} className={`rounded-full border px-3 py-1 font-mono text-[0.68rem] ${light ? "border-navy/25" : "border-white/30"}`}>{t}</li>
+          ))}
+        </ul>
       </div>
     </div>
   );

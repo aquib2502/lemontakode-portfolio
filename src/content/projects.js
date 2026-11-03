@@ -1,11 +1,12 @@
 // Structured portfolio content. Add a project here and it appears in /our-work,
-// /case-studies and the homepage (if `featured`) — no page redesign needed.
+// (its case-study page at /case-studies/[slug]) and the homepage (if `featured`) — no page redesign needed.
 //
 // ACCURACY RULES (from the brief): only `published: true` entries are shown.
 // Copy below is carried over from the existing LemontaKode site and has been
 // simplified. TODO(owner): confirm status, ownership and public visibility of
 // each project, and supply real screenshots / approved outcomes where available.
 
+// Display order matters: the portfolio carousel follows this array (True Path Foundation and TPF Admin first, Flow India last).
 export const PROJECT_FILTERS = ["All", "Healthcare", "Logistics", "Operations"];
 
 export const PROJECTS = [

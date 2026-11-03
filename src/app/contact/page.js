@@ -19,8 +19,7 @@ export default async function ContactPage({ searchParams }) {
           <LineReveal lines={["Tell us what's", "taking up your time."]} className="display-l" />
           <Reveal delay={0.4} className="mt-8 max-w-md space-y-4 text-[1.05rem] text-muted">
             <p>
-              Maybe it&apos;s a process that takes hours when it should take minutes. Maybe you&apos;re managing everything across different
-              tools. Or perhaps you have an idea for something that would make your life easier.
+              Maybe it&apos;s a process that takes hours when it should take minutes, or an idea that would make your life easier.
             </p>
             <p className="font-medium text-ink">Let&apos;s find a better way to do it.</p>
           </Reveal>

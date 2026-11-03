@@ -1,7 +1,7 @@
 import { SITE } from "@/content/site";
 import { publishedProjects } from "@/content/projects";
 
-const PAGES = ["", "/what-we-do", "/business-solutions", "/personal-solutions", "/our-work", "/case-studies", "/about-us", "/contact", "/privacy"];
+const PAGES = ["", "/what-we-do", "/solutions", "/our-work", "/about-us", "/contact", "/privacy"];
 
 export default function sitemap() {
   const now = new Date();

@@ -3,11 +3,11 @@ import { Reveal } from "@/components/ui/Reveal";
 import { DashboardPanel, IllustrationCaption, PhonePanel, WorkflowPanel } from "@/components/visuals/Panels";
 import { BUSINESS_OUTCOMES, PERSONAL_OUTCOMES } from "@/content/solutions";
 
-function Outcomes({ items, dark }) {
+export function Outcomes({ items, dark }) {
   return (
-    <ul className={`mt-8 max-w-md divide-y border-y ${dark ? "divide-white/15 border-white/15" : "divide-navy/15 border-navy/15"}`}>
+    <ul className={`mt-6 max-w-md divide-y border-y ${dark ? "divide-white/15 border-white/15" : "divide-navy/15 border-navy/15"}`}>
       {items.map((o) => (
-        <li key={o} className="flex items-center gap-3 py-3 text-[0.98rem]">
+        <li key={o} className="flex items-center gap-3 py-2 text-[0.95rem]">
           <span aria-hidden className={`h-[3px] w-4 ${dark ? "bg-lemon" : "bg-navy"}`} />
           {o}
         </li>
@@ -24,12 +24,9 @@ export function BusinessBand() {
         <Reveal className="lg:col-span-5">
           <p className="eyebrow !text-lemon">01 · For businesses</p>
           <h2 id="biz-title" className="display-l mt-6">Spend less time managing work. More time growing.</h2>
-          <p className="mt-6 max-w-md text-[1.05rem] text-white/75">
-            From automating repetitive tasks to bringing day-to-day operations into one place, we build systems around the way your business works —
-            for startups, growing companies and established businesses.
-          </p>
+          <p className="mt-6 max-w-md text-[1.05rem] text-white/75">Systems built around the way your business already works.</p>
           <Outcomes items={BUSINESS_OUTCOMES} dark />
-          <Link href="/business-solutions" className="link-u mt-8 inline-block font-medium text-lemon">Business solutions →</Link>
+          <Link href="/solutions#business" className="link-u mt-8 inline-block font-medium text-lemon">Solutions for businesses →</Link>
         </Reveal>
 
         <Reveal delay={0.15} className="lg:col-span-7">
@@ -64,12 +61,9 @@ export function PersonalBand() {
         <Reveal delay={0.1} className="order-1 lg:order-2 lg:col-span-6 lg:pl-8">
           <p className="eyebrow !text-navy">02 · For individuals</p>
           <h2 id="personal-title" className="display-l mt-6">Technology built around your everyday needs.</h2>
-          <p className="mt-6 max-w-md text-[1.05rem] text-navy/80">
-            Not every useful system is built for a large company. We create customized digital tools for individuals who want a simpler way to
-            manage tasks, information and everyday activities.
-          </p>
+          <p className="mt-6 max-w-md text-[1.05rem] text-navy/80">Custom digital tools for people, not just companies.</p>
           <Outcomes items={PERSONAL_OUTCOMES} />
-          <Link href="/personal-solutions" className="link-u mt-8 inline-block font-medium">Personal solutions →</Link>
+          <Link href="/solutions#individuals" className="link-u mt-8 inline-block font-medium">Solutions for individuals →</Link>
         </Reveal>
       </div>
     </section>

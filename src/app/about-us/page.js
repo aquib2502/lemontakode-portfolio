@@ -2,11 +2,10 @@ import Image from "next/image";
 import PageHero from "@/components/sections/PageHero";
 import ClosingCta from "@/components/sections/ClosingCta";
 import SectionHead from "@/components/ui/SectionHead";
-import CtaLink from "@/components/ui/CtaLink";
 import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata = {
-  title: "About Us",
+  title: "About",
   description: "LemontaKode is a technology company that makes everyday work easier through software. Here is what we believe and how we work.",
   alternates: { canonical: "/about-us" },
 };
@@ -24,9 +23,8 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About us"
+        eyebrow="About"
         lines={["Technology should remove", "complexity, not add to it."]}
-        actions={<CtaLink href="/contact" location="about-hero">Start a conversation</CtaLink>}
       >
         <p>LemontaKode is a technology company that makes everyday work easier through software.</p>
       </PageHero>

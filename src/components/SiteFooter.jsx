@@ -34,7 +34,7 @@ export default function SiteFooter() {
 
   if (pathname.startsWith("/admin")) return null;
 
-  const links = [...NAV, { href: "/case-studies", label: "Case Studies" }, { href: "/business-solutions", label: "Business" }, { href: "/personal-solutions", label: "Personal" }, { href: "/privacy", label: "Privacy" }];
+  const links = [...NAV, { href: "/privacy", label: "Privacy" }];
   const socials = [
     SITE.linkedin && { href: SITE.linkedin, label: "LinkedIn" },
     SITE.github && { href: SITE.github, label: "GitHub" },

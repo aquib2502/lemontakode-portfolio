@@ -40,7 +40,7 @@ export default function SiteHeader() {
 
   if (pathname.startsWith("/admin")) return null;
 
-  const isActive = (href) => pathname === href || pathname.startsWith(href + "/");
+  const isActive = (item) => [item.href, ...(item.also || [])].some((h) => pathname === h || pathname.startsWith(h + "/"));
 
   return (
     <header
@@ -62,11 +62,11 @@ export default function SiteHeader() {
               <li key={item.href} className="relative">
                 <Link
                   href={item.href}
-                  aria-current={isActive(item.href) ? "page" : undefined}
+                  aria-current={isActive(item) ? "page" : undefined}
                   className="relative block px-4 py-2 text-[0.92rem] text-ink-soft transition-colors hover:text-ink"
                 >
                   {item.label}
-                  {isActive(item.href) && (
+                  {isActive(item) && (
                     <motion.span
                       layoutId="nav-indicator"
                       className="absolute inset-x-4 -bottom-0.5 h-[2px] bg-accent"

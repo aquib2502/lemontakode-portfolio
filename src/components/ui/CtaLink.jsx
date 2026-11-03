@@ -11,7 +11,7 @@ const ArrowIcon = () => (
 
 /** Link styled as a button. Tracks the click as a CTA event (aggregate only). */
 export default function CtaLink({ href, children, variant = "primary", arrow = true, location = "page", className = "", ...rest }) {
-  const variantClass = variant === "ghost" ? "btn-ghost" : variant === "light" ? "btn-light" : "";
+  const variantClass = variant === "ghost" ? "btn-ghost" : variant === "light" ? "btn-light" : variant === "yellow" ? "btn-yellow" : "";
   return (
     <Link
       href={href}

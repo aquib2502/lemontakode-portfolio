@@ -3,10 +3,9 @@ import Hero from "@/components/sections/Hero";
 import Manifesto from "@/components/sections/Manifesto";
 import ServicesShowcase from "@/components/sections/ServicesShowcase";
 import { BusinessBand, PersonalBand } from "@/components/sections/Audiences";
-import ProcessJourney from "@/components/sections/ProcessJourney";
 import EnquirySection from "@/components/sections/EnquirySection";
 import SectionHead from "@/components/ui/SectionHead";
-import ProjectFeature from "@/components/ui/ProjectFeature";
+import ProjectCarousel from "@/components/ui/ProjectCarousel";
 import { Reveal } from "@/components/ui/Reveal";
 import { featuredProjects } from "@/content/projects";
 
@@ -32,7 +31,7 @@ export default function HomePage() {
             </div>
             <Reveal delay={0.1} className="lg:col-span-5">
               <p className="max-w-md text-[1.05rem] text-muted">Eight areas of work, each explained by what it does for you first — and what is under the hood second.</p>
-              <Link href="/what-we-do" className="link-u mt-5 inline-block font-medium">See everything we do →</Link>
+              <Link href="/what-we-do" className="link-u mt-5 inline-block font-medium">Explore our services →</Link>
             </Reveal>
           </div>
           <ServicesShowcase />
@@ -52,28 +51,16 @@ export default function HomePage() {
               <p className="max-w-sm text-muted">Every project below is shown through a genuine recording of the work — never a mock-up.</p>
             </Reveal>
           </div>
-          <div className="mt-20 space-y-28 md:mt-28 md:space-y-44">
-            {projects.map((p, i) => (
-              <ProjectFeature key={p.slug} project={p} index={i} />
-            ))}
+          <div className="mt-14 md:mt-20">
+            <ProjectCarousel projects={projects} />
           </div>
-          <Reveal className="mt-28 flex flex-wrap items-center justify-between gap-6 border-t border-line pt-8">
+          <Reveal className="mt-16 flex flex-wrap items-center justify-between gap-6 border-t border-line pt-8">
             <p className="max-w-md text-muted">Have a similar problem? We would like to hear about it.</p>
             <div className="flex flex-wrap gap-x-8 gap-y-3 font-medium">
               <Link href="/our-work" className="link-u">All our work →</Link>
               <Link href="/contact" className="link-u">Build something similar →</Link>
             </div>
           </Reveal>
-        </div>
-      </section>
-
-      <section className="on-dark relative isolate overflow-hidden bg-navy text-white section-y" aria-labelledby="process-title">
-        <div aria-hidden className="grid-paper-dark absolute inset-0 -z-10 opacity-40 [mask-image:linear-gradient(to_bottom,transparent,black_30%,transparent)]" />
-        <div className="container-page">
-          <SectionHead onDark eyebrow="How we work" title={<span id="process-title">From understanding the problem to making it easier.</span>} />
-          <div className="mt-16 md:mt-20">
-            <ProcessJourney />
-          </div>
         </div>
       </section>
 

@@ -8,7 +8,7 @@ import LazyVideo from "./LazyVideo";
  * and the genuine screen recording inside a browser frame. Hover scales the recording and reveals the CTA pill.
  * Only real recordings are shown — nothing is mocked.
  */
-export default function ProjectStage({ project, number, size = "lg", cta = true, className = "" }) {
+export default function ProjectStage({ project, number, size = "lg", cta = false, className = "" }) {
   const reduce = useReducedMotion();
   const { media, theme = { bg: "#081d3a", fg: "#ffffff" } } = project;
   const host = project.liveUrl ? project.liveUrl.replace("https://", "") : "screen recording";
@@ -44,7 +44,7 @@ export default function ProjectStage({ project, number, size = "lg", cta = true,
 
       {cta && (
         <span aria-hidden className="absolute bottom-4 right-4 flex translate-y-3 items-center gap-2 rounded-full bg-white px-4 py-2 text-[0.8rem] font-medium text-navy opacity-0 shadow-lg transition-all duration-500 group-hover/project:translate-y-0 group-hover/project:opacity-100 group-focus-within/project:translate-y-0 group-focus-within/project:opacity-100 sm:bottom-6 sm:right-6">
-          View case study
+          View project
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M6 4h6v6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </span>
       )}

@@ -1,68 +1,3 @@
-// Plain-language solution areas, used on the homepage and /what-we-do.
-export const SOLUTION_AREAS = [
-  {
-    id: "business-automation",
-    name: "Business Automation",
-    summary: "Make routine tasks happen on their own, with less manual effort.",
-    examples: [
-      "Invoices created and sent when an order is confirmed",
-      "Reminders that go out without someone remembering to send them",
-      "Data entered once, then carried to every place it is needed",
-    ],
-  },
-  {
-    id: "custom-business-software",
-    name: "Custom Business Software",
-    summary: "Systems designed around the way a business actually operates.",
-    examples: [
-      "One place for orders, customers and records",
-      "Approval steps that match how your team already works",
-      "Screens that show each person only what they need",
-    ],
-  },
-  {
-    id: "ai-powered-solutions",
-    name: "AI-Powered Solutions",
-    summary: "AI that works with your information and reduces repetitive tasks — where it genuinely helps.",
-    examples: [
-      "Pulling key details out of documents and messages",
-      "Drafting first replies for a person to check",
-      "Spotting patterns in records that are hard to see by eye",
-    ],
-    note: "Not every problem needs AI. We will tell you when a simpler approach is better.",
-  },
-  {
-    id: "web-mobile-applications",
-    name: "Web & Mobile Applications",
-    summary: "Websites and apps for your customers, your team and your users.",
-    examples: [
-      "A customer portal to book, order or track",
-      "A mobile app for staff working in the field",
-      "A public website that explains what you do and brings in enquiries",
-    ],
-  },
-  {
-    id: "crm-erp-management",
-    name: "CRM, ERP & Management Systems",
-    summary: "Manage customers, employees, inventory, orders and operations in a more organised way.",
-    examples: [
-      "A customer list with every conversation and follow-up in one place",
-      "Stock levels that update as items are sold",
-      "Team records, tasks and responsibilities that are easy to find",
-    ],
-  },
-  {
-    id: "system-integration",
-    name: "System Integration",
-    summary: "Make the different software tools you already use work together.",
-    examples: [
-      "Your website, accounts and inventory sharing the same data",
-      "Spreadsheets replaced by something that updates itself",
-      "Messages and forms feeding straight into your records",
-    ],
-  },
-];
-
 export const PROCESS_STEPS = [
   { title: "Understand", body: "We learn how you work, what takes up your time, and what needs to improve.", doing: "Conversations, walk-throughs and a clear written picture of the problem." },
   { title: "Design", body: "We map out the solution and shape how it will look and work, before anything is built.", doing: "A plan and interface designs you can react to early." },
@@ -71,16 +6,73 @@ export const PROCESS_STEPS = [
   { title: "Improve", body: "We keep supporting and improving the solution as your needs change.", doing: "Fixes, support and new features as your work evolves." },
 ];
 
-// TODO(owner): confirm the exact meaning of "MaaS" — the description below is a neutral placeholder.
+// The eight services, ordered by how often they solve a real problem. Each has a plain-language
+// description, concrete examples and the technical scope (shown second, as small tags).
 export const SERVICES = [
-  { id: "saas", name: "SaaS Product Development", plain: "Turn an idea into a product people can sign up for, use and pay for.", tech: "Multi-tenant architecture, accounts and roles, subscriptions and billing, admin consoles.", theme: { bg: "#ffc928", fg: "#081d3a", hl: "#ffffff" } },
-  { id: "maas", name: "MaaS Solutions", plain: "A ready-to-use service delivered for you, so you don't have to run the technology yourself.", tech: "Managed hosting, monitoring and ongoing operation, delivered as a service.", theme: { bg: "#087bcb", fg: "#ffffff", hl: "#ffc928" } },
-  { id: "erp", name: "ERP & Business Management Systems", plain: "One organised place for customers, staff, stock, orders and day-to-day operations.", tech: "Modular systems for CRM, inventory, HR and finance workflows with role-based access and reporting.", theme: { bg: "#081d3a", fg: "#ffffff", hl: "#ffc928" } },
-  { id: "ai", name: "AI-Powered Applications", plain: "AI that reads, sorts and drafts so people can focus on decisions — only where it genuinely helps.", tech: "Document and data extraction, assistants, classification and summarisation, wired into your own systems.", theme: { bg: "#65a83b", fg: "#081d3a", hl: "#ffc928" } },
-  { id: "automation", name: "Business Process Automation", plain: "Routine tasks that happen on their own, with no one needing to remember them.", tech: "Event-driven workflows, scheduled jobs, notifications, approvals and data sync between steps.", theme: { bg: "#ffc928", fg: "#081d3a", hl: "#087bcb" } },
-  { id: "custom", name: "Custom Software Development", plain: "Software designed around the way you actually work, not the other way around.", tech: "Bespoke web back-ends and front-ends, APIs, databases and the testing around them.", theme: { bg: "#f5f4ef", fg: "#081d3a", hl: "#ffc928" } },
-  { id: "webmobile", name: "Web & Mobile Applications", plain: "Websites and apps for your customers, your team and your users.", tech: "Responsive web apps, mobile apps, customer portals and public websites.", theme: { bg: "#087bcb", fg: "#ffffff", hl: "#ffc928" } },
-  { id: "integration", name: "System Integration", plain: "Make the tools you already use share information instead of living apart.", tech: "API integrations, data migration and synchronisation between existing systems.", theme: { bg: "#081d3a", fg: "#ffffff", hl: "#65a83b" } },
+  {
+    id: "automation",
+    name: "Business Process Automation",
+    plain: "Routine tasks that happen on their own, so nobody has to remember them.",
+    examples: ["Invoice created and sent when an order is confirmed", "Reminders that go out without anyone sending them", "Data entered once, carried to every place it is needed"],
+    tech: ["Workflows", "Scheduled jobs", "Notifications", "Approvals"],
+    theme: { bg: "#ffc928", fg: "#081d3a", hl: "#ffffff" },
+  },
+  {
+    id: "custom",
+    name: "Custom Software",
+    plain: "Software shaped around how your team already works, not the other way around.",
+    examples: ["Approval steps that match your real process", "Screens that show each person only what they need", "One place for work that lives in spreadsheets today"],
+    tech: ["Web back-ends", "Databases", "APIs", "Testing"],
+    theme: { bg: "#087bcb", fg: "#ffffff", hl: "#ffc928" },
+  },
+  {
+    id: "erp",
+    name: "CRM, ERP & Management Systems",
+    plain: "One organised place for customers, orders, stock, staff and day-to-day operations.",
+    examples: ["Every customer conversation and follow-up in one list", "Stock levels that update as items are sold", "Team records, tasks and responsibilities that are easy to find"],
+    tech: ["CRM", "Inventory", "HR & finance workflows", "Reporting"],
+    theme: { bg: "#081d3a", fg: "#ffffff", hl: "#ffc928" },
+  },
+  {
+    id: "ai",
+    name: "AI-Powered Solutions",
+    plain: "AI that reads, sorts and drafts so people can focus on decisions — only where it genuinely helps.",
+    examples: ["Key details pulled out of documents and messages", "First-draft replies for a person to check", "Patterns spotted in records that are hard to see by eye"],
+    tech: ["Data extraction", "Assistants", "Classification", "Summaries"],
+    theme: { bg: "#65a83b", fg: "#081d3a", hl: "#ffc928" },
+  },
+  {
+    id: "webmobile",
+    name: "Web & Mobile Apps",
+    plain: "Websites and apps for your customers, your team and your users.",
+    examples: ["A customer portal to book, order or track", "A mobile app for staff working in the field", "A public website that brings in enquiries"],
+    tech: ["Responsive web apps", "Mobile apps", "Customer portals", "Websites"],
+    theme: { bg: "#f5f4ef", fg: "#081d3a", hl: "#ffc928" },
+  },
+  {
+    id: "integration",
+    name: "System Integration",
+    plain: "Make the tools you already use share information instead of living apart.",
+    examples: ["Website, accounts and inventory sharing the same data", "Spreadsheets replaced by something that updates itself", "Forms and messages feeding straight into your records"],
+    tech: ["API integrations", "Data migration", "Synchronisation"],
+    theme: { bg: "#081d3a", fg: "#ffffff", hl: "#65a83b" },
+  },
+  {
+    id: "saas",
+    name: "SaaS Product Development",
+    plain: "Turn an idea into a product people can sign up for, use and pay for.",
+    examples: ["Accounts, teams and permissions from day one", "Subscriptions and billing that run themselves", "An admin view to see who is using what"],
+    tech: ["Multi-tenant architecture", "Subscriptions & billing", "Admin consoles"],
+    theme: { bg: "#ffc928", fg: "#081d3a", hl: "#087bcb" },
+  },
+  {
+    id: "personal",
+    name: "Personal Tools & Apps",
+    plain: "A small, exact tool for one person's routine — the kind off-the-shelf apps never quite do.",
+    examples: ["Tasks and records kept the way you think about them", "A weekly routine that is done for you", "Receipts, warranties and documents in one place"],
+    tech: ["Mobile & web", "Made for one person"],
+    theme: { bg: "#087bcb", fg: "#ffffff", hl: "#ffc928" },
+  },
 ];
 
 export const BUSINESS_OUTCOMES = [

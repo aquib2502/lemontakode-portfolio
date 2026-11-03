@@ -12,10 +12,7 @@ export default function ClosingCta({ title = "Have a problem worth solving?", ct
         <Reveal delay={0.1} className="lg:col-span-5">
           <div className="max-w-md space-y-4 text-[1.05rem] text-navy/80">
             {children ?? (
-              <p>
-                Maybe it&apos;s a process that takes hours when it should take minutes. Maybe you&apos;re managing everything across different
-                tools. Let&apos;s find a better way to do it.
-              </p>
+              <p>Tell us what&apos;s in the way. We&apos;ll tell you plainly whether and how we can help.</p>
             )}
           </div>
           <CtaLink href="/contact" location={location} className="mt-8">{cta}</CtaLink>

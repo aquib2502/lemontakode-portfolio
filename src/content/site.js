@@ -5,7 +5,7 @@ export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://lemontakode.com",
   description:
     "LemontaKode builds custom software and intelligent systems that take repetitive work off your hands, simplify complex processes, and make everyday life easier.",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@lemontakode.com",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info@lemontakode.com",
   phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "",
   // TODO(owner): set these in .env.local — links render only when a real URL is provided.
   linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "",
@@ -13,17 +13,19 @@ export const SITE = {
 };
 
 export const NAV = [
-  { href: "/what-we-do", label: "What We Do" },
-  { href: "/our-work", label: "Our Work" },
-  { href: "/about-us", label: "About Us" },
+  { href: "/what-we-do", label: "Services" },
+  { href: "/solutions", label: "Solutions" },
+  { href: "/our-work", label: "Our Work", also: ["/case-studies"] },
+  { href: "/about-us", label: "About" },
 ];
 
+// Labels and hints are kept short so each option fits on one line in the two-column form.
 export const ENQUIRY_TYPES = [
-  { value: "automate-processes", label: "Automate my business processes", hint: "Cut repetitive, manual work" },
-  { value: "custom-business-software", label: "Build custom business software", hint: "A system shaped around how you operate" },
-  { value: "web-or-mobile-app", label: "Build a website or mobile app", hint: "For customers, teams, or users" },
-  { value: "ai-solution", label: "Explore an AI-powered solution", hint: "Only where it genuinely helps" },
-  { value: "personal-tool", label: "Build something for personal use", hint: "A tool made around your routine" },
+  { value: "automate-processes", label: "Automate my processes", hint: "Cut repetitive, manual work" },
+  { value: "custom-business-software", label: "Custom business software", hint: "Built around how you work" },
+  { value: "web-or-mobile-app", label: "Website or mobile app", hint: "For customers, teams, users" },
+  { value: "ai-solution", label: "AI-powered solution", hint: "Only where it genuinely helps" },
+  { value: "personal-tool", label: "A personal tool", hint: "Made around your routine" },
   { value: "something-else", label: "Something else", hint: "Tell us what you have in mind" },
 ];
 

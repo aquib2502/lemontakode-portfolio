@@ -4,13 +4,12 @@ import ServicesShowcase from "@/components/sections/ServicesShowcase";
 import ClosingCta from "@/components/sections/ClosingCta";
 import ProcessJourney from "@/components/sections/ProcessJourney";
 import SectionHead from "@/components/ui/SectionHead";
-import CtaLink from "@/components/ui/CtaLink";
 import { Reveal } from "@/components/ui/Reveal";
 import { FAQ } from "@/content/solutions";
 import Faq from "@/components/sections/Faq";
 
 export const metadata = {
-  title: "What We Do",
+  title: "Services",
   description:
     "Business automation, custom software, AI where it helps, web and mobile apps, management systems and integrations — explained in plain language.",
   alternates: { canonical: "/what-we-do" },
@@ -20,9 +19,8 @@ export default function WhatWeDoPage() {
   return (
     <>
       <PageHero
-        eyebrow="What we do"
+        eyebrow="Services"
         lines={["The right solution", "for the problem at hand."]}
-        actions={<CtaLink href="/contact" location="what-we-do-hero">Discuss this solution</CtaLink>}
       >
         <p>We start with the problem, not the technology. Here is the kind of work we do, and what it means in practice.</p>
       </PageHero>
@@ -31,17 +29,17 @@ export default function WhatWeDoPage() {
         <div className="container-page">
           <ServicesShowcase />
           <Reveal className="mt-20 grid gap-px overflow-hidden rounded-[6px] border border-line bg-line md:grid-cols-2">
-            <Link href="/business-solutions" className="group bg-canvas p-8 transition-colors hover:bg-surface md:p-10">
+            <Link href="/solutions#business" className="group bg-canvas p-8 transition-colors hover:bg-surface md:p-10">
               <p className="eyebrow">For businesses</p>
-              <p className="display-m mt-4">Business solutions</p>
+              <p className="display-m mt-4">Solutions for businesses</p>
               <p className="mt-3 text-muted">Automation and custom systems that reduce manual work.</p>
-              <span className="link-u mt-6 inline-block font-medium">Read more →</span>
+              <span className="link-u mt-6 inline-block font-medium">See the solutions →</span>
             </Link>
-            <Link href="/personal-solutions" className="group bg-canvas p-8 transition-colors hover:bg-surface md:p-10">
+            <Link href="/solutions#individuals" className="group bg-canvas p-8 transition-colors hover:bg-surface md:p-10">
               <p className="eyebrow">For individuals</p>
-              <p className="display-m mt-4">Personal solutions</p>
+              <p className="display-m mt-4">Solutions for individuals</p>
               <p className="mt-3 text-muted">Custom tools built around your routine.</p>
-              <span className="link-u mt-6 inline-block font-medium">Read more →</span>
+              <span className="link-u mt-6 inline-block font-medium">See the solutions →</span>
             </Link>
           </Reveal>
         </div>

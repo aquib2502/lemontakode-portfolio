@@ -32,7 +32,8 @@ function Field({ id, label, error, hint, required, children }) {
   );
 }
 
-export default function EnquiryForm({ initialType = "", location = "contact" }) {
+/** `compact` tightens spacing and lays the options out in two columns so the form fits a single viewport (homepage). */
+export default function EnquiryForm({ initialType = "", location = "contact", compact = false }) {
   const reduce = useReducedMotion();
   const [step, setStep] = useState(1);
   const [values, setValues] = useState({ ...EMPTY, type: ENQUIRY_TYPES.some((t) => t.value === initialType) ? initialType : "" });
@@ -184,9 +185,9 @@ export default function EnquiryForm({ initialType = "", location = "contact" }) 
   const busy = status === "submitting";
 
   return (
-    <form onSubmit={onSubmit} noValidate aria-busy={busy} className="border border-line-strong bg-white p-6 sm:p-8 md:p-10">
+    <form onSubmit={onSubmit} noValidate aria-busy={busy} className={`border border-line-strong bg-white ${compact ? "p-5 sm:p-6" : "p-6 sm:p-8 md:p-10"}`}>
       {/* Progress */}
-      <div className="mb-8">
+      <div className={compact ? "mb-5" : "mb-8"}>
         <ol className="flex items-center gap-3 font-mono text-[0.72rem] uppercase tracking-[0.08em]" aria-label="Progress">
           {["What are you looking for?", "How can we reach you?"].map((label, i) => (
             <li key={label} aria-current={step === i + 1 ? "step" : undefined} className={`flex items-center gap-2 ${step === i + 1 ? "text-ink" : "text-muted"} `}>
@@ -203,14 +204,14 @@ export default function EnquiryForm({ initialType = "", location = "contact" }) 
       <AnimatePresence mode="wait" initial={false}>
         {step === 1 ? (
           <motion.fieldset key="s1" {...anim} className="min-w-0 border-0 p-0">
-            <legend ref={headingRef} tabIndex={-1} className="display-m mb-6 outline-none">What are you looking for?</legend>
-            <div role="radiogroup" aria-describedby={err("type") ? "f-type-error" : undefined} className="grid gap-2.5">
+            <legend ref={headingRef} tabIndex={-1} className={`display-m outline-none ${compact ? "mb-4 !text-[1.6rem]" : "mb-6"}`}>What are you looking for?</legend>
+            <div role="radiogroup" aria-describedby={err("type") ? "f-type-error" : undefined} className={`grid gap-2.5 ${compact ? "sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2" : ""}`}>
               {ENQUIRY_TYPES.map((t, i) => {
                 const on = values.type === t.value;
                 return (
                   <label
                     key={t.value}
-                    className={`relative flex min-h-14 cursor-pointer items-center gap-4 border px-4 py-3.5 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink ${on ? "border-ink bg-surface" : "border-line-strong hover:border-ink-soft"}`}
+                    className={`relative flex cursor-pointer items-center gap-3 border px-4 ${compact ? "min-h-[3.5rem] py-2" : "min-h-14 py-3.5"} transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink ${on ? "border-ink bg-surface" : "border-line-strong hover:border-ink-soft"}`}
                   >
                     <input
                       id={i === 0 ? "f-type" : undefined}
@@ -224,29 +225,29 @@ export default function EnquiryForm({ initialType = "", location = "contact" }) 
                     <span aria-hidden className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border ${on ? "border-ink" : "border-line-strong"}`}>
                       <span className={`h-2.5 w-2.5 rounded-full bg-ink transition-transform duration-200 ${on ? "scale-100" : "scale-0"}`} />
                     </span>
-                    <span>
-                      <span className="block font-medium">{t.label}</span>
-                      <span className="block text-[0.85rem] text-muted">{t.hint}</span>
+                    <span className="min-w-0">
+                      <span className="block truncate font-medium">{t.label}</span>
+                      <span className="block truncate text-[0.85rem] text-muted">{t.hint}</span>
                     </span>
                   </label>
                 );
               })}
             </div>
             {err("type") && <p id="f-type-error" role="alert" className="mt-3 text-[0.9rem] text-danger">{errors.type}</p>}
-            <button type="button" onClick={goNext} className="btn mt-8 w-full sm:w-auto">
+            <button type="button" onClick={goNext} className={`btn w-full sm:w-auto ${compact ? "mt-5" : "mt-8"}`}>
               Continue
               <svg className="btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </button>
           </motion.fieldset>
         ) : (
           <motion.fieldset key="s2" {...anim} className="min-w-0 border-0 p-0" disabled={busy}>
-            <legend ref={headingRef} tabIndex={-1} className="display-m mb-2 outline-none">How can we reach you?</legend>
-            <p className="mb-7 text-[0.95rem] text-muted">
+            <legend ref={headingRef} tabIndex={-1} className={`display-m mb-2 outline-none ${compact ? "!text-[1.6rem]" : ""}`}>How can we reach you?</legend>
+            <p className={`text-[0.95rem] text-muted ${compact ? "mb-4" : "mb-7"}`}>
               About: <span className="text-ink">{ENQUIRY_TYPES.find((t) => t.value === values.type)?.label}</span>{" "}
               <button type="button" onClick={goBack} className="link-u ml-1 text-ink">Change</button>
             </p>
 
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className={`grid sm:grid-cols-2 ${compact ? "gap-4" : "gap-5"}`}>
               <Field id="f-name" label="Name" required error={err("name")}>
                 <input id="f-name" className="field" type="text" autoComplete="name" value={values.name} onChange={(e) => set("name", e.target.value)} onBlur={() => blur("name")} {...aria("name")} />
               </Field>
@@ -254,17 +255,17 @@ export default function EnquiryForm({ initialType = "", location = "contact" }) 
                 <input id="f-email" className="field" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" value={values.email} onChange={(e) => set("email", e.target.value)} onBlur={() => blur("email")} {...aria("email")} />
               </Field>
             </div>
-            <div className="mt-5 grid gap-5 sm:grid-cols-2">
-              <Field id="f-phone" label="Phone / WhatsApp" error={err("phone")} hint="Only if you'd like a call or message.">
-                <input id="f-phone" className="field" type="tel" inputMode="tel" autoComplete="tel" value={values.phone} onChange={(e) => set("phone", e.target.value)} onBlur={() => blur("phone")} {...aria("phone", true)} />
+            <div className={`grid sm:grid-cols-2 ${compact ? "mt-4 gap-4" : "mt-5 gap-5"}`}>
+              <Field id="f-phone" label="Phone / WhatsApp" error={err("phone")} hint={compact ? undefined : "Only if you'd like a call or message."}>
+                <input id="f-phone" className="field" type="tel" inputMode="tel" autoComplete="tel" value={values.phone} onChange={(e) => set("phone", e.target.value)} onBlur={() => blur("phone")} {...aria("phone", !compact)} />
               </Field>
               <Field id="f-company" label="Company">
                 <input id="f-company" className="field" type="text" autoComplete="organization" value={values.company} onChange={(e) => set("company", e.target.value)} />
               </Field>
             </div>
-            <div className="mt-5">
-              <Field id="f-message" label="What's taking up your time?" required error={err("message")} hint="A sentence or two is plenty. We'll ask for more later if we need it.">
-                <textarea id="f-message" rows={5} className="field resize-y" value={values.message} onChange={(e) => set("message", e.target.value)} onBlur={() => blur("message")} {...aria("message", true)} />
+            <div className={compact ? "mt-4" : "mt-5"}>
+              <Field id="f-message" label="What's taking up your time?" required error={err("message")} hint={compact ? undefined : "A sentence or two is plenty. We'll ask for more later if we need it."}>
+                <textarea id="f-message" rows={compact ? 2 : 5} className="field resize-y" value={values.message} onChange={(e) => set("message", e.target.value)} onBlur={() => blur("message")} {...aria("message", !compact)} />
               </Field>
             </div>
 
@@ -273,12 +274,12 @@ export default function EnquiryForm({ initialType = "", location = "contact" }) 
               <label>Website<input type="text" name="website" tabIndex={-1} autoComplete="off" value={values.website} onChange={(e) => set("website", e.target.value)} /></label>
             </div>
 
-            <div className="mt-6">
+            <div className={compact ? "mt-4" : "mt-6"}>
               <label className="flex cursor-pointer items-start gap-3 text-[0.9rem] text-muted">
                 <input id="f-consent" type="checkbox" className="mt-1 h-5 w-5 shrink-0 accent-[#161614]" checked={values.consent} onChange={(e) => set("consent", e.target.checked)} onBlur={() => blur("consent")} {...aria("consent")} />
                 <span>
-                  I&apos;m happy for LemontaKode to use these details to reply to my enquiry. See our{" "}
-                  <Link href="/privacy" target="_blank" className="link-u text-ink">privacy notice</Link>.
+                  {compact ? "I'm happy for LemontaKode to reply to this enquiry. " : "I'm happy for LemontaKode to use these details to reply to my enquiry. See our "}
+                  <Link href="/privacy" target="_blank" className="link-u text-ink">Privacy notice</Link>.
                 </span>
               </label>
               {err("consent") && <p id="f-consent-error" role="alert" className="mt-1.5 text-[0.88rem] text-danger">{errors.consent}</p>}
@@ -288,7 +289,7 @@ export default function EnquiryForm({ initialType = "", location = "contact" }) 
               <div role="alert" className="mt-6 border border-danger/40 bg-[#fdf1f0] p-4 text-[0.92rem] text-danger">{serverMessage}</div>
             )}
 
-            <div className="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:items-center">
+            <div className={`flex flex-col-reverse gap-3 sm:flex-row sm:items-center ${compact ? "mt-5" : "mt-8"}`}>
               <button type="button" onClick={goBack} disabled={busy} className="btn btn-ghost">Back</button>
               <button type="submit" disabled={busy} className="btn sm:min-w-44">
                 {busy ? (
