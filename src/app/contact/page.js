@@ -1,17 +1,28 @@
+import JsonLd from "@/components/JsonLd";
+import { pageMeta, breadcrumbLd, webPageLd } from "@/lib/seo";
 import EnquiryForm from "@/components/forms/EnquiryForm";
 import { LineReveal, Reveal } from "@/components/ui/Reveal";
 import { SITE } from "@/content/site";
 
-export const metadata = {
-  title: "Let's Talk",
-  description: "Tell us what's taking up your time. Send a short enquiry and someone from the LemontaKode team will reply.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata = pageMeta({
+  title: "Contact LemontaKode: Start a Software Project",
+  description:
+    "Tell us what's taking up your time. Send a short enquiry about custom software, automation, AI, or an app and the LemontaKode team will reply, wherever you are in the world.",
+  path: "/contact",
+  keywords: ["hire software developers", "software quote"],
+});
+
+const LD = [
+  webPageLd({ type: "ContactPage", name: "Contact LemontaKode: Start a Software Project", description: "Tell us what's taking up your time. Send a short enquiry about custom software, automation, AI, or an app and the LemontaKode team will reply, wherever you are in the world.", path: "/contact" }),
+  breadcrumbLd([["Home", "/"], ["Contact", "/contact"]]),
+];
 
 export default async function ContactPage({ searchParams }) {
   const sp = await searchParams;
   const initialType = typeof sp?.type === "string" ? sp.type : "";
   return (
+    <>
+      {LD.map((d, i) => <JsonLd key={i} data={d} />)}
     <section className="pt-[calc(4.5rem+3rem)] pb-24 md:pt-[calc(4.5rem+5rem)] md:pb-36">
       <div className="container-page grid gap-14 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
@@ -40,5 +51,6 @@ export default async function ContactPage({ searchParams }) {
         </Reveal>
       </div>
     </section>
+    </>
   );
 }

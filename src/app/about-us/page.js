@@ -1,14 +1,23 @@
+import JsonLd from "@/components/JsonLd";
+import { pageMeta, breadcrumbLd, webPageLd } from "@/lib/seo";
 import Image from "next/image";
 import PageHero from "@/components/sections/PageHero";
 import ClosingCta from "@/components/sections/ClosingCta";
 import SectionHead from "@/components/ui/SectionHead";
 import { Reveal } from "@/components/ui/Reveal";
 
-export const metadata = {
-  title: "About",
-  description: "LemontaKode is a technology company that makes everyday work easier through software. Here is what we believe and how we work.",
-  alternates: { canonical: "/about-us" },
-};
+export const metadata = pageMeta({
+  title: "About LemontaKode: Technology That Removes Complexity",
+  description:
+    "LemontaKode is a software company that builds custom software and intelligent digital systems to reduce repetitive work and simplify everyday tasks, for businesses and individuals everywhere.",
+  path: "/about-us",
+  keywords: ["about LemontaKode"],
+});
+
+const LD = [
+  webPageLd({ type: "AboutPage", name: "About LemontaKode: Technology That Removes Complexity", description: "LemontaKode is a software company that builds custom software and intelligent digital systems to reduce repetitive work and simplify everyday tasks, for businesses and individuals everywhere.", path: "/about-us" }),
+  breadcrumbLd([["Home", "/"], ["About", "/about-us"]]),
+];
 
 // TODO(owner): Team, company history, office locations and metrics are intentionally NOT included —
 // add them here only once confirmed. Nothing below is invented.
@@ -22,6 +31,7 @@ const PRINCIPLES = [
 export default function AboutPage() {
   return (
     <>
+      {LD.map((d, i) => <JsonLd key={i} data={d} />)}
       <PageHero
         eyebrow="About"
         lines={["Technology should remove", "complexity, not add to it."]}

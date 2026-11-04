@@ -1,3 +1,4 @@
+import JsonLd from "@/components/JsonLd";
 import SectionHead from "@/components/ui/SectionHead";
 
 /** Native <details> keeps this accessible and works without JS. */
@@ -27,7 +28,7 @@ export default function Faq({ items }) {
           </div>
         </div>
       </div>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
     </section>
   );
 }

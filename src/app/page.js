@@ -1,3 +1,5 @@
+import JsonLd from "@/components/JsonLd";
+import { pageMeta, breadcrumbLd, webPageLd } from "@/lib/seo";
 import Link from "next/link";
 import Hero from "@/components/sections/Hero";
 import Manifesto from "@/components/sections/Manifesto";
@@ -9,17 +11,20 @@ import ProjectCarousel from "@/components/ui/ProjectCarousel";
 import { Reveal } from "@/components/ui/Reveal";
 import { featuredProjects } from "@/content/projects";
 
-export const metadata = {
-  title: { absolute: "LemontaKode — Making business easier. Making everyday life simpler." },
+export const metadata = pageMeta({
+  absoluteTitle: true,
+  title: "LemontaKode — Custom Software, Automation & AI Solutions for Businesses Worldwide",
   description:
-    "Custom software, intelligent systems and digital solutions that reduce manual work and make everyday life easier — for businesses and individuals.",
-  alternates: { canonical: "/" },
-};
+    "LemontaKode builds custom software, business process automation, AI-powered solutions, web and mobile apps and CRM/ERP systems that cut manual work — for businesses and individuals in the USA, UK, South Africa, India and worldwide.",
+  path: "/",
+  keywords: ["software company for small business", "automate repetitive work"],
+});
 
 export default function HomePage() {
   const projects = featuredProjects();
   return (
     <>
+      <JsonLd data={webPageLd({ type: "WebPage", name: "LemontaKode — Custom software, automation & AI", description: "Custom software, automation and AI solutions that make work simpler.", path: "/" })} />
       <Hero />
       <Manifesto />
 

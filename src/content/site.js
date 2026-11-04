@@ -6,9 +6,10 @@ export const SITE = {
   description:
     "LemontaKode builds custom software and intelligent systems that take repetitive work off your hands, simplify complex processes, and make everyday life easier.",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info@lemontakode.com",
-  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "",
+  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+91 63996 85185",
+  address: { locality: "Kashipur", region: "Uttarakhand", country: "IN", countryName: "India" },
   // TODO(owner): set these in .env.local — links render only when a real URL is provided.
-  linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "",
+  linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://www.linkedin.com/company/lemontakode",
   github: process.env.NEXT_PUBLIC_GITHUB_URL || "",
 };
 

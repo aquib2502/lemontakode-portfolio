@@ -1,11 +1,12 @@
+import { pageMeta } from "@/lib/seo";
 import PageHero from "@/components/sections/PageHero";
 import { SITE } from "@/content/site";
 
-export const metadata = {
-  title: "Privacy",
+export const metadata = pageMeta({
+  title: "Privacy Policy",
   description: "How LemontaKode uses the details you send in an enquiry, and how we measure the website.",
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+});
 
 // TODO(owner): have this reviewed against the privacy requirements that apply to your business before launch.
 export default function PrivacyPage() {

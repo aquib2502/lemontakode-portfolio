@@ -1,3 +1,5 @@
+import JsonLd from "@/components/JsonLd";
+import { pageMeta, breadcrumbLd, webPageLd } from "@/lib/seo";
 import Link from "next/link";
 import PageHero from "@/components/sections/PageHero";
 import ServicesShowcase from "@/components/sections/ServicesShowcase";
@@ -8,16 +10,23 @@ import { Reveal } from "@/components/ui/Reveal";
 import { FAQ } from "@/content/solutions";
 import Faq from "@/components/sections/Faq";
 
-export const metadata = {
-  title: "Services",
+export const metadata = pageMeta({
+  title: "Custom Software, Automation, AI, Web & Mobile App Development Services",
   description:
-    "Business automation, custom software, AI where it helps, web and mobile apps, management systems and integrations — explained in plain language.",
-  alternates: { canonical: "/what-we-do" },
-};
+    "Business process automation, custom software development, CRM & ERP systems, AI-powered solutions, web and mobile apps and system integrations — explained in plain language. Remote delivery for clients worldwide.",
+  path: "/what-we-do",
+  keywords: ["software development services", "automation services"],
+});
+
+const LD = [
+  webPageLd({ type: "CollectionPage", name: "Custom Software, Automation, AI, Web & Mobile App Development Services", description: "Business process automation, custom software development, CRM & ERP systems, AI-powered solutions, web and mobile apps and system integrations — explained in plain language. Remote delivery for clients worldwide.", path: "/what-we-do" }),
+  breadcrumbLd([["Home", "/"], ["Services", "/what-we-do"]]),
+];
 
 export default function WhatWeDoPage() {
   return (
     <>
+      {LD.map((d, i) => <JsonLd key={i} data={d} />)}
       <PageHero
         eyebrow="Services"
         lines={["The right solution", "for the problem at hand."]}

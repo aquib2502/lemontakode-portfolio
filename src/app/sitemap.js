@@ -1,12 +1,22 @@
 import { SITE } from "@/content/site";
 import { publishedProjects } from "@/content/projects";
 
-const PAGES = ["", "/what-we-do", "/solutions", "/our-work", "/about-us", "/contact", "/privacy"];
+// Update the date when a page's content meaningfully changes (a fresh `new Date()` on every build misleads crawlers).
+const LAST_UPDATED = new Date("2026-11-04");
+
+const PAGES = [
+  ["", 1, "weekly"],
+  ["/what-we-do", 0.9, "monthly"],
+  ["/solutions", 0.9, "monthly"],
+  ["/our-work", 0.8, "monthly"],
+  ["/about-us", 0.7, "yearly"],
+  ["/contact", 0.8, "yearly"],
+  ["/privacy", 0.3, "yearly"],
+];
 
 export default function sitemap() {
-  const now = new Date();
   return [
-    ...PAGES.map((p) => ({ url: `${SITE.url}${p}`, lastModified: now, priority: p === "" ? 1 : 0.7 })),
-    ...publishedProjects().map((p) => ({ url: `${SITE.url}/case-studies/${p.slug}`, lastModified: now, priority: 0.6 })),
+    ...PAGES.map(([p, priority, changeFrequency]) => ({ url: `${SITE.url}${p}`, lastModified: LAST_UPDATED, changeFrequency, priority })),
+    ...publishedProjects().map((p) => ({ url: `${SITE.url}/case-studies/${p.slug}`, lastModified: LAST_UPDATED, changeFrequency: "yearly", priority: 0.6 })),
   ];
 }

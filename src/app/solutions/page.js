@@ -1,3 +1,5 @@
+import JsonLd from "@/components/JsonLd";
+import { pageMeta, breadcrumbLd, webPageLd } from "@/lib/seo";
 import PageHero from "@/components/sections/PageHero";
 import ClosingCta from "@/components/sections/ClosingCta";
 import { Outcomes } from "@/components/sections/Audiences";
@@ -8,12 +10,18 @@ import { DashboardPanel, IllustrationCaption, PhonePanel, WorkflowPanel } from "
 import { BUSINESS_OUTCOMES, PERSONAL_OUTCOMES } from "@/content/solutions";
 import { getProject } from "@/content/projects";
 
-export const metadata = {
-  title: "Solutions",
+export const metadata = pageMeta({
+  title: "Software Solutions for Businesses & Individuals",
   description:
-    "Custom systems and automation for businesses, and custom digital tools for individuals — built around how you actually work and live.",
-  alternates: { canonical: "/solutions" },
-};
+    "Custom systems and automation that remove repetitive data entry, scattered spreadsheets and manual follow-ups for businesses, plus personal digital tools for individuals. Built around how you actually work.",
+  path: "/solutions",
+  keywords: ["business automation solutions", "custom tools"],
+});
+
+const LD = [
+  webPageLd({ type: "WebPage", name: "Software Solutions for Businesses & Individuals", description: "Custom systems and automation that remove repetitive data entry, scattered spreadsheets and manual follow-ups for businesses, plus personal digital tools for individuals. Built around how you actually work.", path: "/solutions" }),
+  breadcrumbLd([["Home", "/"], ["Solutions", "/solutions"]]),
+];
 
 const PROBLEMS = [
   ["Repetitive data entry", "The same details typed into several places, again and again."],
@@ -45,6 +53,7 @@ export default function SolutionsPage() {
   const example = getProject("flow-india");
   return (
     <>
+      {LD.map((d, i) => <JsonLd key={i} data={d} />)}
       <PageHero
         eyebrow="Solutions"
         lines={["Built around how", "you work and live."]}

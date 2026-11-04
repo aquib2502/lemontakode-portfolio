@@ -1,4 +1,6 @@
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
+import { pageMeta, breadcrumbLd, webPageLd, ORG_ID } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import ClosingCta from "@/components/sections/ClosingCta";
 import CtaLink from "@/components/ui/CtaLink";
@@ -14,12 +16,12 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  return {
-    title: `${project.name} — Case study`,
+  return pageMeta({
+    title: `${project.name}: ${project.category} ${project.kind} Case Study`,
     description: project.summary,
-    alternates: { canonical: `/case-studies/${project.slug}` },
-    openGraph: { title: `${project.name} — Case study`, description: project.summary },
-  };
+    path: `/case-studies/${project.slug}`,
+    keywords: [project.name, `${project.category.toLowerCase()} software`, ...(project.capabilities || [])],
+  });
 }
 
 export default async function CaseStudyPage({ params }) {
@@ -28,8 +30,26 @@ export default async function CaseStudyPage({ params }) {
   if (!project) notFound();
   const related = (project.related || []).map(getProject).filter(Boolean);
 
+  const path = `/case-studies/${project.slug}`;
+  const ld = [
+    {
+      ...webPageLd({ type: "WebPage", name: `${project.name} case study`, description: project.summary, path }),
+      mainEntity: {
+        "@type": "CreativeWork",
+        name: project.name,
+        description: `${project.problem} ${project.built}`,
+        creator: { "@id": ORG_ID },
+        genre: `${project.category} ${project.kind}`,
+        keywords: (project.capabilities || []).join(", "),
+        ...(project.liveUrl ? { url: project.liveUrl } : {}),
+      },
+    },
+    breadcrumbLd([["Home", "/"], ["Our Work", "/our-work"], [project.name, path]]),
+  ];
+
   return (
     <>
+      {ld.map((d, i) => <JsonLd key={i} data={d} />)}
       <article>
         <header className="pt-[calc(4.5rem+3rem)] pb-12 md:pt-[calc(4.5rem+5rem)] md:pb-16">
           <div className="container-page">
