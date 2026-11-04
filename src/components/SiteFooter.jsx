@@ -23,7 +23,7 @@ export default function SiteFooter() {
       if (off) return;
       gsap.registerPlugin(ScrollTrigger);
       ctx = gsap.context(() => {
-        gsap.fromTo("[data-l]", { yPercent: 70, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.1, ease: "expo.out", stagger: 0.045, scrollTrigger: { trigger: el, start: "top 92%", once: true } });
+        gsap.fromTo("[data-l]", { yPercent: 70, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.1, ease: "expo.out", stagger: 0.045, scrollTrigger: { trigger: el, start: "top bottom", once: true } });
       }, el);
     })();
     return () => {
@@ -84,13 +84,13 @@ export default function SiteFooter() {
 
         <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6 text-[0.82rem] text-white/55">
           <span className="flex items-center gap-3"><Image src="/logo-dark-bg-transparent.png" alt="" width={22} height={26} className="h-6 w-auto" />Make work simpler. Make life easier.</span>
-          <span>© {new Date().getFullYear()} LemontaKode Tech</span>
+          <span>© 2021 LemontaKode Tech</span>
         </div>
       </div>
 
       {/* Signature wordmark: spans the viewport, cropped at the bottom edge */}
-      <div ref={mark} aria-hidden className="relative mt-6 select-none overflow-hidden">
-        <p className="whitespace-nowrap text-center font-semibold uppercase leading-[0.78] tracking-[-0.06em] text-[13.4vw] -mb-[1.7vw] translate-y-[0.5vw]" style={{ color: "#ffc928" }}>
+      <div ref={mark} aria-hidden className="relative mt-4 select-none overflow-hidden pb-[4vw] md:mt-6 md:pb-0">
+        <p className="whitespace-nowrap text-center font-semibold uppercase leading-[0.9] tracking-[-0.06em] text-[13.4vw] md:-mb-[1.7vw] md:translate-y-[0.5vw] md:leading-[0.78]" style={{ color: "#ffc928" }}>
           {WORD.map((c, i) => (
             <span key={i} data-l className="inline-block" style={{ color: i >= 7 ? "#ffffff" : undefined }}>{c}</span>
           ))}

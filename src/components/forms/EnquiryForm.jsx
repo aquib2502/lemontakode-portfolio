@@ -7,6 +7,10 @@ import { ENQUIRY_TYPES } from "@/content/site";
 import { validateEnquiry } from "@/lib/validation";
 import { track } from "@/lib/analytics";
 
+const EMAILJS_SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "service_2xon1oq";
+const EMAILJS_TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "template_xovznfr";
+const EMAILJS_PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "kvwsQoFKEDH5a4KKL";
+
 const EMPTY = { type: "", name: "", email: "", phone: "", company: "", message: "", consent: false, website: "" };
 const STEP_FIELDS = { 1: ["type"], 2: ["name", "email", "phone", "message", "consent"] };
 
@@ -118,42 +122,37 @@ export default function EnquiryForm({ initialType = "", location = "contact", co
     setStatus("submitting");
     setServerMessage("");
     try {
-      const params = new URLSearchParams(window.location.search);
-      const res = await fetch("/api/enquiries", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...values,
-          startedAt: startedAt.current,
-          source: {
-            page: window.location.pathname + window.location.search.slice(0, 120),
-            referrer: document.referrer,
-            utm: Object.fromEntries(["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].map((k) => [k, params.get(k)]).filter(([, v]) => v)),
-          },
-        }),
-      });
-      const json = await res.json().catch(() => ({}));
-      if (res.ok && json.ok) {
-        setEnquiryId(json.enquiryId);
+      // Honeypot: silently pretend success to bots
+      if (values.website) {
+        setEnquiryId("LK-" + Date.now().toString(36).toUpperCase());
         setStatus("success");
-        track("enquiry_success", { type: values.type });
-        requestAnimationFrame(() => headingRef.current?.focus());
         return;
       }
-      if (res.status === 422 && json.errors) {
-        setErrors(json.errors);
-        setStatus("idle");
-        if (json.errors.type) setStep(1);
-        else focusFirst(json.errors);
-      } else {
-        setStatus("error");
-        setServerMessage(json.message || "Something went wrong on our side. Nothing was sent — please try again.");
-      }
-      track("enquiry_error", { status: res.status });
-    } catch {
+      const emailjs = (await import("@emailjs/browser")).default;
+      const typeLabel = ENQUIRY_TYPES.find((t) => t.value === values.type)?.label || values.type;
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          from_name: values.name,
+          from_email: values.email,
+          phone: values.phone,
+          company: values.company,
+          subject: typeLabel,
+          message: values.message,
+          page: window.location.pathname,
+        },
+        { publicKey: EMAILJS_PUBLIC_KEY }
+      );
+      setEnquiryId("LK-" + Date.now().toString(36).toUpperCase());
+      setStatus("success");
+      track("enquiry_success", { type: values.type });
+      requestAnimationFrame(() => headingRef.current?.focus());
+    } catch (err) {
+      console.error("EmailJS submission error:", err);
       setStatus("error");
-      setServerMessage("We couldn't reach the server. Check your connection and try again — your answers are still here.");
-      track("enquiry_error", { status: 0 });
+      setServerMessage(err?.text || "We couldn't send your message. Check your connection and try again — your answers are still here.");
+      track("enquiry_error", { status: err?.status || 0 });
     } finally {
       submitting.current = false;
     }
