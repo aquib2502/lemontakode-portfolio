@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import LazyVideo from "./LazyVideo";
+import ProjectMedia from "./ProjectMedia";
 import { VisitSite } from "./ProjectFeature";
 import { track } from "@/lib/analytics";
 
@@ -79,7 +79,7 @@ export default function ProjectCarousel({ projects }) {
                   <span className="ml-3 flex-1 truncate rounded bg-white/80 px-2 py-0.5 font-mono text-[0.62rem] text-navy/60">{host}</span>
                 </div>
                 <div style={{ aspectRatio: "16/10" }} className="bg-surface">
-                  <LazyVideo src={p.media.src} poster={p.media.poster} alt={p.media.alt} active={isActive} className="h-full w-full object-cover object-top" />
+                  <ProjectMedia media={p.media} active={isActive} className="h-full w-full object-cover object-top" />
                 </div>
               </div>
               <p className="border-t border-navy/10 bg-white px-4 py-3 text-[0.9rem] font-medium text-navy">{p.name}</p>

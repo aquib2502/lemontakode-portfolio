@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import LazyVideo from "./LazyVideo";
+import ProjectMedia from "./ProjectMedia";
 
 /**
  * A project's visual stage: a brand-coloured backdrop, an oversized project number,
@@ -37,7 +37,7 @@ export default function ProjectStage({ project, number, size = "lg", cta = false
         </div>
         <div style={{ aspectRatio: project.ratio || "16/10" }} className="overflow-hidden bg-surface">
           <div className="h-full w-full transition-transform duration-[900ms] ease-[var(--ease-out-expo)] group-hover/project:scale-[1.04]">
-            <LazyVideo src={media.src} poster={media.poster} alt={media.alt} className="h-full w-full object-cover object-top" />
+            <ProjectMedia media={media} className="h-full w-full object-cover object-top" />
           </div>
         </div>
       </motion.div>
