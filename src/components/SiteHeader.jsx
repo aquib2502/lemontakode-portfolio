@@ -104,7 +104,8 @@ export default function SiteHeader() {
         {open && (
           <motion.div
             id="mobile-menu"
-            className="fixed inset-x-0 top-16 bottom-0 bg-canvas md:hidden"
+            // sized explicitly: the header's backdrop-filter makes it the containing block, so bottom-0 would collapse the panel
+            className="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-canvas md:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
