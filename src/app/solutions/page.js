@@ -50,7 +50,7 @@ const STEPS = [
 ];
 
 export default function SolutionsPage() {
-  const example = getProject("flow-india");
+  const example = getProject("tpf-admin-dashboard");
   return (
     <>
       {LD.map((d, i) => <JsonLd key={i} data={d} />)}

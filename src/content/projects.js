@@ -42,7 +42,7 @@ export const PROJECTS = [
     built:
       "A secure, role-based dashboard with 31 modules covering the whole organisation, from campaigns and donors to disbursements and field activity. Employees now work from anywhere, and the NGO no longer depends on an offline office.",
     capabilities: ["31 admin modules", "Role-based access", "Disbursement tracking", "Campaign publishing", "Remote-ready teams"],
-    media: { type: "video", src: "/tpfadmin-video.mp4", alt: "Screen recording of the TPF admin dashboard" },
+    media: { type: "image", src: "/work/tpf-admin.webp", alt: "Example admin dashboard (illustration with sample data)" },
     liveUrl: null,
     theme: { bg: "#081d3a", fg: "#ffc928" },
     ratio: "4/3",
@@ -61,12 +61,7 @@ export const PROJECTS = [
     built:
       "One backend that integrates multiple APIs, each with different payloads and validations, behind a single consistent interface. Customers get a rate, handle customs documentation and follow their package without ever seeing the complexity underneath.",
     capabilities: ["Multi-API integration", "Per-API payload validation", "Rate calculation", "Customs support", "Package tracking"],
-    media: {
-      type: "video",
-      src: "/tte-video.mp4",
-      poster: "/work/tte.webp",
-      alt: "Screen recording of The Trace Express website",
-    },
+    media: { type: "image", src: "/work/tte.webp", alt: "Hero section of The Trace Express website" },
     liveUrl: "https://thetraceexpress.com",
     theme: { bg: "#65a83b", fg: "#081d3a" },
     ratio: "16/10",
@@ -109,25 +104,6 @@ export const PROJECTS = [
     theme: { bg: "#0a1b4d", fg: "#ffffff" },
     ratio: "16/10",
     related: ["arna-skincare"],
-  },
-  {
-    slug: "flow-india",
-    published: true,
-    featured: true,
-    name: "Flow India",
-    category: "Operations",
-    kind: "Business platform",
-    summary: "A workflow system that keeps inventory and orders moving across distribution hubs.",
-    problem:
-      "When stock and orders are spread across several hubs, keeping them in step by hand is slow and easy to get wrong.",
-    built:
-      "A system that coordinates inventory and order fulfilment across hubs, so everyone works from the same picture.",
-    capabilities: ["Inventory coordination", "Order fulfilment", "Multi-hub workflow"],
-    media: { type: "video", src: "/flowindiavideo.mp4", alt: "Screen recording of the Flow India platform" },
-    liveUrl: null,
-    theme: { bg: "#ffc928", fg: "#081d3a" },
-    ratio: "4/3",
-    related: ["the-trace-express"],
   },
 
   // ── Candidates from the planning brief. NOT published until status, ownership
